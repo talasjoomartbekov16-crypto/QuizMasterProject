@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Вход · QUIZMASTER{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h1>Вход</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% include 'accounts/_fields.html' %}
+        <button type="submit" class="btn btn--primary btn--block">Войти</button>
+    </form>
+    <p class="muted">Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+</div>
+{% endblock %}
