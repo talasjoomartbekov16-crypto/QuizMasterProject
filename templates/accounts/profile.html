@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Профиль · QUIZMASTER{% endblock %}
+
+{% block content %}
+<div class="auth-card auth-card--wide">
+    <h1>Личный профиль</h1>
+    <div class="profile-info">
+        <div><span class="muted">Логин</span><b>{{ user.username }}</b></div>
+        <div><span class="muted">Роль</span>
+            <b>{% if user.is_staff %}Администратор{% else %}Пользователь{% endif %}</b>
+        </div>
+        <div><span class="muted">С нами с</span><b>{{ user.date_joined|date:"d.m.Y" }}</b></div>
+    </div>
+
+    <h2>Данные</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% include 'accounts/_fields.html' %}
+        <button type="submit" class="btn btn--primary btn--block">Сохранить</button>
+    </form>
+
+    <p class="muted"><a href="{% url 'password_change' %}">Сменить пароль</a></p>
+</div>
+{% endblock %}
