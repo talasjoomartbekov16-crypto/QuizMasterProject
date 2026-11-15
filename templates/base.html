@@ -17,7 +17,7 @@
         </nav>
         <div class="auth">
             {% if user.is_authenticated %}
-                        <a href="{% url 'profile' %}" class="auth__name">{{ user.username }}</a>
+                <a href="{% url 'profile' %}" class="auth__name">{{ user.username }}</a>
                 <form method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
                     <button type="submit" class="btn btn--ghost">Выйти</button>
