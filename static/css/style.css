@@ -309,3 +309,57 @@ h1, h2, h3 { line-height: 1.2; }
 }
 .option-row input[type="radio"] { accent-color: var(--violet); width: 18px; height: 18px; }
 .confirm-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+/* Прохождение */
+.runbar {
+    position: sticky; top: 64px; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    margin-top: 20px; padding: 14px 20px;
+    background: rgba(20, 20, 31, .95); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: var(--radius);
+}
+.timer { font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.timer--warn { color: var(--danger); }
+.progress { height: 6px; background: var(--surface-2); border-radius: 999px; margin: 12px 0 24px; overflow: hidden; }
+.progress__bar {
+    height: 100%; width: 0; transition: width .3s;
+    background: linear-gradient(90deg, var(--violet), var(--blue));
+}
+.question {
+    margin: 0 0 18px; padding: 22px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.question legend { padding: 0 8px; color: var(--muted); font-size: .85rem; }
+.question__text { margin: 0 0 14px; font-size: 1.15rem; font-weight: 600; }
+.choice {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; margin-bottom: 8px; cursor: pointer;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    transition: border-color .2s, background .2s;
+}
+.choice:hover { border-color: var(--violet); }
+.choice:has(input:checked) { border-color: var(--violet); background: rgba(139, 92, 246, .12); }
+.choice input { accent-color: var(--violet); width: 18px; height: 18px; }
+.hint { margin-top: 12px; font-size: .85rem; }
+
+/* Результаты */
+.result-hero { text-align: center; padding: 40px 0 8px; }
+.result-hero h1 { margin: 0; }
+.score { font-size: 1.3rem; margin-top: 12px; }
+.score b { font-size: 3rem; }
+.percent {
+    font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--violet), var(--blue));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 28px; }
+.result-actions form { margin: 0; }
+.review {
+    padding: 14px 18px; margin-bottom: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-left-width: 4px; border-radius: 10px;
+}
+.review div { margin-top: 4px; }
+.review--ok { border-left-color: var(--ok); }
+.review--bad { border-left-color: var(--danger); }
+.review--skip { border-left-color: var(--muted); }

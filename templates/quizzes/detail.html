@@ -18,7 +18,13 @@
     {% if quiz.num_questions == 0 %}
         <p class="muted">В этой викторине пока нет вопросов.</p>
     {% elif user.is_authenticated %}
-        <button type="button" class="btn btn--primary btn--lg" disabled>Начать (скоро)</button>
+        <form method="post" action="{% url 'quiz_start' quiz.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn--primary btn--lg">
+                {% if active_attempt %}Продолжить попытку{% else %}Начать{% endif %}
+            </button>
+        </form>
+        <p class="muted hint">После старта запускается таймер. Время проверяет сервер.</p>
     {% else %}
         <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn--primary btn--lg">Войдите, чтобы пройти</a>
     {% endif %}

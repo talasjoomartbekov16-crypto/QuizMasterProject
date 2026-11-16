@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Результат · QUIZMASTER{% endblock %}
+
+{% block content %}
+<section class="result-hero">
+    <h1>Результат</h1>
+    <p class="muted">{{ attempt.quiz.title }}{% if not is_owner %} · {{ attempt.user.username }}{% endif %}</p>
+    <div class="score"><b>{{ attempt.score }}</b> из {{ attempt.max_score }} баллов</div>
+    <div class="percent">{{ attempt.percent }}%</div>
+    {% if timed_out %}
+        <div class="message message--error">Время вышло. Ответы, отправленные после окончания времени, не засчитываются.</div>
+    {% endif %}
+</section>
+
+<section class="facts">
+    <div><b>{{ correct_count }}</b><span>правильно</span></div>
+    <div><b>{{ wrong_count }}</b><span>неправильно</span></div>
+    <div><b>{{ unanswered }}</b><span>без ответа</span></div>
+</section>
+
+<div class="result-actions">
+    <a href="{% url 'quiz_list' %}" class="btn btn--ghost">В каталог</a>
+    {% if is_owner %}
+        <a href="{% url 'attempt_history' %}" class="btn btn--ghost">Мои результаты</a>
+        {% if attempt.quiz.is_published %}
+            <form method="post" action="{% url 'quiz_start' attempt.quiz.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn--primary">Пройти ещё раз</button>
+            </form>
+        {% endif %}
+    {% endif %}
+</div>
+
+<h2>Разбор</h2>
+{% for r in rows %}
+    <div class="review {% if r.is_correct %}review--ok{% elif r.selected %}review--bad{% else %}review--skip{% endif %}">
+        <b>{{ forloop.counter }}. {{ r.question.text }}</b>
+        <div>Ваш ответ: {% if r.selected %}{{ r.selected.text }}{% else %}<span class="muted">не отвечено</span>{% endif %}</div>
+        {% if not r.is_correct and r.correct %}
+            <div>Правильный ответ: <b>{{ r.correct.text }}</b></div>
+        {% endif %}
+    </div>
+{% endfor %}
+{% endblock %}

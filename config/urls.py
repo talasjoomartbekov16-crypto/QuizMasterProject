@@ -7,5 +7,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', quiz_views.home, name='home'),
     path('', include('quizzes.urls')),
+    path('', include('attempts.urls')),
     path('accounts/', include('accounts.urls')),
 ]

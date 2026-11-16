@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ attempt.quiz.title }} · QUIZMASTER{% endblock %}
+
+{% block content %}
+<div class="runbar">
+    <div>
+        <b>{{ attempt.quiz.title }}</b>
+        <div class="muted" id="progress-label">Отвечено 0 из {{ total }}</div>
+    </div>
+    <div class="timer" id="timer" data-seconds="{{ seconds_left }}">--:--</div>
+</div>
+<div class="progress"><div class="progress__bar" id="progress-bar"></div></div>
+
+<form method="post" action="{% url 'attempt_submit' attempt.pk %}" id="quiz-form" data-total="{{ total }}">
+    {% csrf_token %}
+    {% for q in questions %}
+        <fieldset class="question">
+            <legend>Вопрос {{ forloop.counter }} из {{ total }} · {{ q.points }} балл.</legend>
+            <p class="question__text">{{ q.text }}</p>
+            {% for option in q.options.all %}
+                <label class="choice">
+                    <input type="radio" name="q_{{ q.id }}" value="{{ option.id }}">
+                    <span>{{ option.text }}</span>
+                </label>
+            {% endfor %}
+        </fieldset>
+    {% endfor %}
+    <button type="submit" class="btn btn--primary btn--lg">Завершить</button>
+</form>
+
+<script src="{% static 'js/quiz.js' %}"></script>
+{% endblock %}

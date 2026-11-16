@@ -2,6 +2,7 @@ from django.contrib.auth.models import User
 from django.core.paginator import Paginator
 from django.db.models import Count, Q, Sum
 from django.shortcuts import get_object_or_404, render
+from django.utils import timezone
 
 from attempts.models import QuizAttempt
 
@@ -21,7 +22,7 @@ def home(request):
         'quizzes': published_quizzes().order_by('-created_at')[:6],
         'quiz_count': Quiz.objects.filter(is_published=True).count(),
         'user_count': User.objects.count(),
-        'attempt_count': QuizAttempt.objects.count(),
+        'attempt_count': QuizAttempt.objects.filter(finished_at__isnull=False).count(),
     }
     return render(request, 'home.html', context)
 
@@ -62,7 +63,16 @@ def quiz_list(request):
 def quiz_detail(request, pk):
     quiz = get_object_or_404(published_quizzes(), pk=pk)
     total_points = quiz.questions.aggregate(total=Sum('points'))['total'] or 0
+
+    active_attempt = None
+    if request.user.is_authenticated:
+        active_attempt = QuizAttempt.objects.filter(
+            user=request.user, quiz=quiz,
+            finished_at__isnull=True, deadline__gt=timezone.now(),
+        ).first()
+
     return render(request, 'quizzes/detail.html', {
         'quiz': quiz,
         'total_points': total_points,
+        'active_attempt': active_attempt,
     })
