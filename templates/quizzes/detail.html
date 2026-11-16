@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ quiz.title }} · QUIZMASTER{% endblock %}
+
+{% block content %}
+<a href="{% url 'quiz_list' %}" class="back">← Каталог</a>
+
+<article class="detail">
+    <span class="tag">{{ quiz.category.name }}</span>
+    <h1>{{ quiz.title }}</h1>
+    {% if quiz.description %}<p class="lead">{{ quiz.description }}</p>{% endif %}
+
+    <div class="facts">
+        <div><b>{{ quiz.num_questions }}</b><span>вопросов</span></div>
+        <div><b>{{ quiz.time_limit_minutes }}</b><span>минут</span></div>
+        <div><b>{{ total_points }}</b><span>баллов максимум</span></div>
+    </div>
+
+    {% if quiz.num_questions == 0 %}
+        <p class="muted">В этой викторине пока нет вопросов.</p>
+    {% elif user.is_authenticated %}
+        <button type="button" class="btn btn--primary btn--lg" disabled>Начать (скоро)</button>
+    {% else %}
+        <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn--primary btn--lg">Войдите, чтобы пройти</a>
+    {% endif %}
+</article>
+{% endblock %}

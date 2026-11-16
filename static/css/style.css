@@ -162,3 +162,44 @@ h1, h2, h3 { line-height: 1.2; }
 @media (max-width: 640px) {
     .profile-info { grid-template-columns: 1fr; }
 }
+
+/* Каталог */
+.page-head { padding: 40px 0 8px; }
+.page-head h1 { margin: 0 0 4px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
+.filters input, .filters select {
+    padding: 11px 14px; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; font: inherit;
+}
+.filters input[type="search"] { flex: 1; min-width: 220px; }
+.filters input:focus, .filters select:focus {
+    outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139, 92, 246, .25);
+}
+
+.card--link { display: block; color: var(--text); }
+.card--link:hover { text-decoration: none; }
+.card p { margin: 0; }
+
+.pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 32px; }
+
+/* Страница викторины */
+.back { display: inline-block; margin: 28px 0 12px; color: var(--muted); }
+.detail {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 32px;
+}
+.detail h1 { margin: 14px 0 10px; font-size: 2rem; }
+.lead { color: var(--muted); font-size: 1.05rem; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+.facts div {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px; text-align: center;
+}
+.facts b { display: block; font-size: 1.6rem; }
+.facts span { color: var(--muted); font-size: .85rem; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+@media (max-width: 640px) {
+    .facts { grid-template-columns: 1fr; }
+}

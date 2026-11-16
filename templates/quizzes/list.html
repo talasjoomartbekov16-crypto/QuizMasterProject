@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Каталог викторин · QUIZMASTER{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Каталог викторин</h1>
+    <p class="muted">Найдено: {{ page.paginator.count }}</p>
+</section>
+
+<form method="get" class="filters">
+    <input type="search" name="q" value="{{ query }}" placeholder="Поиск по названию…">
+    <select name="category">
+        <option value="">Все категории</option>
+        {% for c in categories %}
+            <option value="{{ c.id }}" {% if c.id|stringformat:"s" == category_id %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn--primary">Найти</button>
+    {% if query or category_id %}
+        <a href="{% url 'quiz_list' %}" class="btn btn--ghost">Сбросить</a>
+    {% endif %}
+</form>
+
+{% if page.object_list %}
+    <div class="grid">
+        {% for quiz in page.object_list %}
+            <a href="{% url 'quiz_detail' quiz.pk %}" class="card card--link">
+                <span class="tag">{{ quiz.category.name }}</span>
+                <h3>{{ quiz.title }}</h3>
+                <p class="muted">{{ quiz.num_questions }} вопр. · {{ quiz.time_limit_minutes }} мин</p>
+            </a>
+        {% endfor %}
+    </div>
+
+    {% if page.paginator.num_pages > 1 %}
+        <nav class="pagination">
+            {% if page.has_previous %}
+                <a class="btn btn--ghost" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.previous_page_number }}">← Назад</a>
+            {% endif %}
+            <span class="muted">Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>
+            {% if page.has_next %}
+                <a class="btn btn--ghost" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.next_page_number }}">Вперёд →</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <p class="muted">Ничего не найдено. Попробуйте изменить запрос.</p>
+{% endif %}
+{% endblock %}

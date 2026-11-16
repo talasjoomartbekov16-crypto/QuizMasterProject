@@ -6,6 +6,8 @@
     <p>Платформа интеллектуальных викторин с таймером, баллами и общим рейтингом.</p>
     {% if not user.is_authenticated %}
         <a href="{% url 'register' %}" class="btn btn--primary btn--lg">Начать играть</a>
+    {% else %}
+        <a href="{% url 'quiz_list' %}" class="btn btn--primary btn--lg">Открыть каталог</a>
     {% endif %}
 </section>
 
@@ -20,13 +22,14 @@
     {% if quizzes %}
         <div class="grid">
             {% for quiz in quizzes %}
-                <article class="card">
+                <a href="{% url 'quiz_detail' quiz.pk %}" class="card card--link">
                     <span class="tag">{{ quiz.category.name }}</span>
                     <h3>{{ quiz.title }}</h3>
                     <p class="muted">{{ quiz.num_questions }} вопр. · {{ quiz.time_limit_minutes }} мин</p>
-                </article>
+                </a>
             {% endfor %}
         </div>
+        <p><a href="{% url 'quiz_list' %}">Все викторины →</a></p>
     {% else %}
         <p class="muted">Пока нет опубликованных викторин.</p>
     {% endif %}
