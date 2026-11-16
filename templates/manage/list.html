@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Управление викторинами · QUIZMASTER{% endblock %}
+
+{% block content %}
+<section class="page-head page-head--row">
+    <div>
+        <h1>Управление викторинами</h1>
+        <p class="muted">Всего: {{ quizzes|length }}</p>
+    </div>
+    <a href="{% url 'manage_quiz_create' %}" class="btn btn--primary">+ Новая викторина</a>
+</section>
+
+{% if quizzes %}
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr><th>Название</th><th>Категория</th><th>Вопросов</th><th>Статус</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for quiz in quizzes %}
+            <tr>
+                <td>{{ quiz.title }}</td>
+                <td>{{ quiz.category.name }}</td>
+                <td>{{ quiz.num_questions }}</td>
+                <td>
+                    {% if quiz.is_published %}
+                        <span class="badge badge--ok">Опубликована</span>
+                    {% else %}
+                        <span class="badge">Черновик</span>
+                    {% endif %}
+                </td>
+                <td class="actions">
+                    <a class="btn btn--ghost btn--sm" href="{% url 'manage_quiz_edit' quiz.pk %}">Изменить</a>
+                    <a class="btn btn--ghost btn--sm btn--danger" href="{% url 'manage_quiz_delete' quiz.pk %}">Удалить</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <p class="muted">Викторин пока нет. Создайте первую.</p>
+{% endif %}
+{% endblock %}

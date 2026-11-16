@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}{% if quiz %}Редактирование{% else %}Новая викторина{% endif %} · QUIZMASTER{% endblock %}
+
+{% block content %}
+<a href="{% url 'manage_list' %}" class="back">← Все викторины</a>
+
+<div class="auth-card auth-card--wide auth-card--top">
+    <h1>{% if quiz %}Редактирование викторины{% else %}Новая викторина{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% include 'accounts/_fields.html' %}
+        <button type="submit" class="btn btn--primary btn--block">Сохранить</button>
+    </form>
+</div>
+
+{% if quiz %}
+<section class="panel">
+    <div class="page-head--row">
+        <h2>Вопросы ({{ questions|length }})</h2>
+        <a href="{% url 'manage_question_create' quiz.pk %}" class="btn btn--primary btn--sm">+ Добавить вопрос</a>
+    </div>
+
+    {% for q in questions %}
+        <div class="q-row">
+            <div>
+                <b>{{ forloop.counter }}.</b> {{ q.text|truncatechars:90 }}
+                <div class="muted">{{ q.options.all|length }} вариантов · {{ q.points }} балл.</div>
+            </div>
+            <div class="actions">
+                <a class="btn btn--ghost btn--sm" href="{% url 'manage_question_edit' q.pk %}">Изменить</a>
+                <a class="btn btn--ghost btn--sm btn--danger" href="{% url 'manage_question_delete' q.pk %}">Удалить</a>
+            </div>
+        </div>
+    {% empty %}
+        <p class="muted">Вопросов пока нет.</p>
+    {% endfor %}
+
+    <div class="panel__footer">
+        <a href="{% url 'manage_quiz_delete' quiz.pk %}" class="btn btn--ghost btn--sm btn--danger">Удалить викторину</a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

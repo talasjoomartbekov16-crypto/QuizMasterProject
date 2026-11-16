@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}{% if question %}Редактирование вопроса{% else %}Новый вопрос{% endif %} · QUIZMASTER{% endblock %}
+
+{% block content %}
+<a href="{% url 'manage_quiz_edit' quiz.pk %}" class="back">← {{ quiz.title }}</a>
+
+<div class="auth-card auth-card--wide auth-card--top">
+    <h1>{% if question %}Редактирование вопроса{% else %}Новый вопрос{% endif %}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="message message--error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for field in form.main_fields %}
+            <div class="field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<div class="error">{{ error }}</div>{% endfor %}
+            </div>
+        {% endfor %}
+
+        <h2>Варианты ответа</h2>
+        <p class="muted">Заполните минимум два варианта и отметьте кружком правильный.</p>
+
+        {% for row in form.option_rows %}
+            <div class="option-row">
+                <input type="radio" name="correct" value="{{ row.index }}"
+                       {% if row.checked %}checked{% endif %} aria-label="Правильный вариант {{ row.index }}">
+                {{ row.field }}
+            </div>
+            {% for error in row.field.errors %}<div class="error">{{ error }}</div>{% endfor %}
+        {% endfor %}
+        {% for error in form.correct.errors %}<div class="error">{{ error }}</div>{% endfor %}
+
+        <button type="submit" class="btn btn--primary btn--block">Сохранить вопрос</button>
+    </form>
+</div>
+{% endblock %}
