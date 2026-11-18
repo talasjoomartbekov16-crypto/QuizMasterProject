@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Рейтинг · QUIZMASTER{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Рейтинг игроков</h1>
+    <p class="muted">Очки: сумма лучших результатов по каждой викторине. Игроков: {{ players }}</p>
+</section>
+
+{% if my %}
+    <div class="my-rank">
+        <div><span class="muted">Ваше место</span><b>#{{ my.place }}</b></div>
+        <div><span class="muted">Очки</span><b>{{ my.points }}</b></div>
+        <div><span class="muted">Викторин пройдено</span><b>{{ my.quizzes }}</b></div>
+    </div>
+{% elif user.is_authenticated %}
+    <p class="muted">Вы пока не в рейтинге: <a href="{% url 'quiz_list' %}">пройдите первую викторину</a>.</p>
+{% else %}
+    <p class="muted"><a href="{% url 'login' %}?next={{ request.path }}">Войдите</a>, чтобы увидеть своё место.</p>
+{% endif %}
+
+{% if top %}
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr><th>Место</th><th>Игрок</th><th>Викторин</th><th>Очки</th></tr>
+        </thead>
+        <tbody>
+        {% for e in top %}
+            <tr {% if e.user_id == user.id %}class="row--me"{% endif %}>
+                <td><span class="place place--{% if e.place <= 3 %}{{ e.place }}{% else %}n{% endif %}">{{ e.place }}</span></td>
+                <td>{{ e.username }}{% if e.user_id == user.id %} <span class="muted">(вы)</span>{% endif %}</td>
+                <td>{{ e.quizzes }}</td>
+                <td><b>{{ e.points }}</b></td>
+            </tr>
+        {% endfor %}
+        {% if my_outside_top %}
+            <tr class="row--gap"><td colspan="4">…</td></tr>
+            <tr class="row--me">
+                <td><span class="place place--n">{{ my.place }}</span></td>
+                <td>{{ my.username }} <span class="muted">(вы)</span></td>
+                <td>{{ my.quizzes }}</td>
+                <td><b>{{ my.points }}</b></td>
+            </tr>
+        {% endif %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <p class="muted">Рейтинг пока пуст. Станьте первым: <a href="{% url 'quiz_list' %}">откройте каталог</a>.</p>
+{% endif %}
+{% endblock %}
