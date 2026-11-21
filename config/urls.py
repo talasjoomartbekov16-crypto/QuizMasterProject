@@ -5,6 +5,7 @@ from quizzes import views as quiz_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/', include('api.urls')),
     path('', quiz_views.home, name='home'),
     path('', include('quizzes.urls')),
     path('', include('attempts.urls')),

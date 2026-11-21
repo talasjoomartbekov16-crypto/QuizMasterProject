@@ -46,7 +46,14 @@ class Quiz(models.Model):
 
     @property
     def question_count(self):
+        # если число уже посчитано в запросе (annotate), берём его
+        if hasattr(self, '_question_count'):
+            return self._question_count
         return self.questions.count()
+
+    @question_count.setter
+    def question_count(self, value):
+        self._question_count = value
 
 
 class Question(models.Model):
