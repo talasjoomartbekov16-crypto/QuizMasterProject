@@ -1,0 +1,244 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$5heBmyWQYo8hI3nrIGwzst$LMQh15ukur6UbMWLrHxxD7xPBnRkOZQZhvVGPnPHDXE=",
+    "last_login": "2026-11-16T12:41:45.396Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-15T13:57:37.294Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$4921EGSUexyoJqk1FiguXn$Fv/BsoFWx7KvIO5UGCHO3PaUNXxMsmIv0CnAlwBbeVk=",
+    "last_login": "2026-11-16T12:42:16.531Z",
+    "is_superuser": false,
+    "username": "student1",
+    "first_name": "",
+    "last_name": "",
+    "email": "student1@test.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-15T15:27:15.630Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "quizzes.category",
+  "pk": 1,
+  "fields": {
+    "name": "История",
+    "description": ""
+  }
+},
+{
+  "model": "quizzes.quiz",
+  "pk": 2,
+  "fields": {
+    "title": "Тестовая викторина",
+    "description": "",
+    "category": 1,
+    "author": 1,
+    "time_limit_minutes": 1,
+    "is_published": true,
+    "created_at": "2026-11-15T14:34:04.794Z",
+    "updated_at": "2026-11-16T12:42:07.470Z"
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 1,
+  "fields": {
+    "quiz": 2,
+    "text": "В каком году началась Вторая мировая война?",
+    "order": 1,
+    "points": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 2,
+  "fields": {
+    "quiz": 2,
+    "text": "Кто был первым президентом США?",
+    "order": 2,
+    "points": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 3,
+  "fields": {
+    "quiz": 2,
+    "text": "В каком году человек впервые полетел в космос?",
+    "order": 3,
+    "points": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 4,
+  "fields": {
+    "quiz": 2,
+    "text": "Какая цивилизация построила пирамиды в Гизе?",
+    "order": 4,
+    "points": 1
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 1,
+  "fields": {
+    "question": 1,
+    "text": "1939",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 2,
+  "fields": {
+    "question": 1,
+    "text": "1941",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 3,
+  "fields": {
+    "question": 1,
+    "text": "1914",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 4,
+  "fields": {
+    "question": 1,
+    "text": "1945",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 5,
+  "fields": {
+    "question": 2,
+    "text": "Авраам Линкольн",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 6,
+  "fields": {
+    "question": 2,
+    "text": "Джордж Вашингтон",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 7,
+  "fields": {
+    "question": 2,
+    "text": "Томас Джефферсон",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 8,
+  "fields": {
+    "question": 2,
+    "text": "Бенджамин Франклин",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 9,
+  "fields": {
+    "question": 3,
+    "text": "1957",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 10,
+  "fields": {
+    "question": 3,
+    "text": "1961",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 11,
+  "fields": {
+    "question": 3,
+    "text": "1969",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 12,
+  "fields": {
+    "question": 3,
+    "text": "1975",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 13,
+  "fields": {
+    "question": 4,
+    "text": "Древние римляне",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 14,
+  "fields": {
+    "question": 4,
+    "text": "Древние греки",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 15,
+  "fields": {
+    "question": 4,
+    "text": "Древние египтяне",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 16,
+  "fields": {
+    "question": 4,
+    "text": "Майя",
+    "is_correct": false
+  }
+}
+]
