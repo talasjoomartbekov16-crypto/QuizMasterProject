@@ -44,17 +44,61 @@
   }
 },
 {
+  "model": "quizzes.category",
+  "pk": 2,
+  "fields": {
+    "name": "География",
+    "description": ""
+  }
+},
+{
+  "model": "quizzes.category",
+  "pk": 3,
+  "fields": {
+    "name": "Информатика",
+    "description": ""
+  }
+},
+{
   "model": "quizzes.quiz",
   "pk": 2,
   "fields": {
-    "title": "Тестовая викторина",
-    "description": "",
+    "title": "Мировая история",
+    "description": "Вопросы о важных событиях и людях.",
     "category": 1,
     "author": 1,
-    "time_limit_minutes": 1,
+    "time_limit_minutes": 5,
     "is_published": true,
     "created_at": "2026-11-15T14:34:04.794Z",
-    "updated_at": "2026-11-16T12:42:07.470Z"
+    "updated_at": "2026-11-21T08:00:00Z"
+  }
+},
+{
+  "model": "quizzes.quiz",
+  "pk": 3,
+  "fields": {
+    "title": "Столицы мира",
+    "description": "Проверьте, как хорошо вы знаете столицы стран.",
+    "category": 2,
+    "author": 1,
+    "time_limit_minutes": 5,
+    "is_published": true,
+    "created_at": "2026-11-21T08:00:00Z",
+    "updated_at": "2026-11-21T08:00:00Z"
+  }
+},
+{
+  "model": "quizzes.quiz",
+  "pk": 4,
+  "fields": {
+    "title": "Основы информатики",
+    "description": "Базовые вопросы о компьютерах и программировании.",
+    "category": 3,
+    "author": 1,
+    "time_limit_minutes": 5,
+    "is_published": true,
+    "created_at": "2026-11-21T08:00:00Z",
+    "updated_at": "2026-11-21T08:00:00Z"
   }
 },
 {
@@ -94,6 +138,66 @@
     "quiz": 2,
     "text": "Какая цивилизация построила пирамиды в Гизе?",
     "order": 4,
+    "points": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 5,
+  "fields": {
+    "quiz": 3,
+    "text": "Какая столица у Австралии?",
+    "order": 1,
+    "points": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 6,
+  "fields": {
+    "quiz": 3,
+    "text": "Какая столица у Японии?",
+    "order": 2,
+    "points": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 7,
+  "fields": {
+    "quiz": 3,
+    "text": "Какая столица у Канады?",
+    "order": 3,
+    "points": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 8,
+  "fields": {
+    "quiz": 4,
+    "text": "Сколько бит в одном байте?",
+    "order": 1,
+    "points": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 9,
+  "fields": {
+    "quiz": 4,
+    "text": "Что означает аббревиатура HTML?",
+    "order": 2,
+    "points": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 10,
+  "fields": {
+    "quiz": 4,
+    "text": "На каком языке программирования написан Django?",
+    "order": 3,
     "points": 1
   }
 },
@@ -238,6 +342,222 @@
   "fields": {
     "question": 4,
     "text": "Майя",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 17,
+  "fields": {
+    "question": 5,
+    "text": "Сидней",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 18,
+  "fields": {
+    "question": 5,
+    "text": "Канберра",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 19,
+  "fields": {
+    "question": 5,
+    "text": "Мельбурн",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 20,
+  "fields": {
+    "question": 5,
+    "text": "Перт",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 21,
+  "fields": {
+    "question": 6,
+    "text": "Осака",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 22,
+  "fields": {
+    "question": 6,
+    "text": "Киото",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 23,
+  "fields": {
+    "question": 6,
+    "text": "Токио",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 24,
+  "fields": {
+    "question": 6,
+    "text": "Нагоя",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 25,
+  "fields": {
+    "question": 7,
+    "text": "Торонто",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 26,
+  "fields": {
+    "question": 7,
+    "text": "Ванкувер",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 27,
+  "fields": {
+    "question": 7,
+    "text": "Оттава",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 28,
+  "fields": {
+    "question": 7,
+    "text": "Монреаль",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 29,
+  "fields": {
+    "question": 8,
+    "text": "4",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 30,
+  "fields": {
+    "question": 8,
+    "text": "8",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 31,
+  "fields": {
+    "question": 8,
+    "text": "10",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 32,
+  "fields": {
+    "question": 8,
+    "text": "16",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 33,
+  "fields": {
+    "question": 9,
+    "text": "HyperText Markup Language",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 34,
+  "fields": {
+    "question": 9,
+    "text": "High Transfer Machine Language",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 35,
+  "fields": {
+    "question": 9,
+    "text": "HyperTool Multi Language",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 36,
+  "fields": {
+    "question": 9,
+    "text": "Home Text Markup Level",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 37,
+  "fields": {
+    "question": 10,
+    "text": "Java",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 38,
+  "fields": {
+    "question": 10,
+    "text": "Python",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 39,
+  "fields": {
+    "question": 10,
+    "text": "PHP",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.answeroption",
+  "pk": 40,
+  "fields": {
+    "question": 10,
+    "text": "C#",
     "is_correct": false
   }
 }
