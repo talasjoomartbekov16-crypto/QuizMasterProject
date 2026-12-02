@@ -21,7 +21,10 @@ def start_attempt(user, quiz):
     if active:
         if not active.is_expired:
             return active
-        finalize_attempt(active)
+        try:
+            finalize_attempt(active)
+        except AttemptAlreadyFinished:
+            pass
     max_score = quiz.questions.aggregate(total=Sum('points'))['total'] or 0
     try:
         return QuizAttempt.objects.create(user=user, quiz=quiz, max_score=max_score)

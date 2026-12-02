@@ -9,7 +9,7 @@ from rest_framework.views import APIView
 
 from attempts.models import QuizAttempt
 from attempts.ranking import build_leaderboard
-from attempts.services import finalize_attempt, start_attempt
+from attempts.services import AttemptAlreadyFinished, finalize_attempt, start_attempt
 from quizzes.models import AnswerOption, Quiz
 
 from .serializers import (
@@ -135,7 +135,14 @@ class AttemptSubmitView(APIView):
         serializer.is_valid(raise_exception=True)
         selected = {k: str(v) for k, v in serializer.validated_data['answers'].items()}
 
-        attempt = finalize_attempt(attempt, selected)
+        try:
+            attempt = finalize_attempt(attempt, selected)
+        except AttemptAlreadyFinished:
+            # параллельный запрос успел завершить попытку раньше
+            return Response(
+                {'detail': 'Попытка уже завершена.'},
+                status=status.HTTP_409_CONFLICT,
+            )
         return Response(build_result(attempt))
 
 

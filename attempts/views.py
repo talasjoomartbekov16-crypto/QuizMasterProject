@@ -9,7 +9,7 @@ from django.views.decorators.http import require_POST
 from quizzes.models import AnswerOption, Quiz
 
 from .models import QuizAttempt
-from .services import finalize_attempt, start_attempt
+from .services import AttemptAlreadyFinished, finalize_attempt, start_attempt
 
 
 @login_required
@@ -32,7 +32,10 @@ def take(request, pk):
         return redirect('attempt_result', pk=attempt.pk)
 
     if attempt.is_expired:
-        finalize_attempt(attempt)
+        try:
+            finalize_attempt(attempt)
+        except AttemptAlreadyFinished:
+            pass
         messages.error(request, 'Время вышло, попытка завершена.')
         return redirect('attempt_result', pk=attempt.pk)
 
@@ -58,7 +61,10 @@ def submit(request, pk):
     selected = {
         key[2:]: value for key, value in request.POST.items() if key.startswith('q_')
     }
-    finalize_attempt(attempt, selected)
+    try:
+        finalize_attempt(attempt, selected)
+    except AttemptAlreadyFinished:
+        pass  # попытка уже завершена другим запросом: показываем её результат
     return redirect('attempt_result', pk=attempt.pk)
 
 

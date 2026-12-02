@@ -80,6 +80,17 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+        'OPTIONS': {
+            # при одновременной записи второй запрос ждёт до 20 секунд,
+            # а не сразу получает ошибку «database is locked»
+            'timeout': 20,
+            # блокировка записи берётся в начале транзакции
+            'transaction_mode': 'IMMEDIATE',
+        },
+        'TEST': {
+            # тестовая база в файле: в памяти SQLite плохо работает с потоками
+            'NAME': BASE_DIR / 'test_db.sqlite3',
+        },
     }
 }
 
